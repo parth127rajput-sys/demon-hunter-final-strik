@@ -1,0 +1,8 @@
+{
+  "name": "Demon Hunter: Final Strike",
+  "description": "A fast-paced 2D anime-style katana fighting game set in a dark Japanese forest. Master Water and Flame Breathing to defeat 5 demon waves and the Crimson Moon Boss.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

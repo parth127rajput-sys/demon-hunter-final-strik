@@ -1,0 +1,77 @@
+import { LevelDef } from './types';
+
+export const LEVELS: LevelDef[] = [
+  {
+    id: 1,
+    name: 'Midnight Cedar Shrine',
+    subtitle: 'Act I · Outskirts of the Cursed Forest',
+    description: 'Cleanse the ancient shrine clearing guarded by Imps, Tengu, and Gozu.',
+    fogColor: 0x080d18,
+    skyColor: 0x080d18,
+    moonColor: 0xe2e8f0,
+    moonLightColor: 0xdbeafe,
+    lanternColor: 0xf59e0b,
+    waves: [
+      { enemies: ['imp', 'imp', 'imp'], subtitle: 'Shadow Imps Emerge from the Pines' },
+      { enemies: ['imp', 'stalker', 'imp', 'stalker'], subtitle: 'Swift Tengu Stalkers Descend' },
+      { enemies: ['stalker', 'oni', 'imp', 'stalker'], subtitle: 'Armored Blood Oni Enters the Clearing' },
+      { enemies: ['oni', 'spider', 'imp', 'stalker', 'spider'], subtitle: 'Venom Spiders Skitter Through the Mist' },
+      { enemies: ['oni', 'stalker', 'spider', 'oni', 'imp'], subtitle: 'Vanguard Horde Before the Gatekeeper' },
+    ],
+    bossType: 'miniboss',
+    bossName: 'Gozu, Iron Juggernaut',
+    bossSubtitle: 'Gatekeeper of the Cedar Shrine',
+    bossMaxHp: 480,
+    clearBonusSp: 3,
+  },
+  {
+    id: 2,
+    name: 'Toxic Spider Hollow',
+    subtitle: 'Act II · Violet Mist Ravine',
+    description: 'Push deeper into the violet woods infested by Arachnid Demons and Frost Kitsune.',
+    fogColor: 0x11091f,
+    skyColor: 0x11091f,
+    moonColor: 0xd8b4fe,
+    moonLightColor: 0xc4b5fd,
+    lanternColor: 0xa855f7,
+    waves: [
+      { enemies: ['spider', 'imp', 'spider', 'stalker'], subtitle: 'Arachnid Scouts Ambush the Path' },
+      { enemies: ['kitsune', 'stalker', 'spider', 'kitsune'], subtitle: 'Frost Kitsune Wraiths Appear' },
+      { enemies: ['oni', 'spider', 'kitsune', 'spider'], subtitle: 'Venom & Frost Converge' },
+      { enemies: ['oni', 'kitsune', 'stalker', 'oni', 'spider'], subtitle: 'Twin Blood Oni Charge the Mist' },
+      { enemies: ['miniboss', 'spider', 'kitsune', 'stalker'], subtitle: 'Elite Hollow Guard Surrounds You' },
+    ],
+    bossType: 'spider_queen',
+    bossName: 'Rui, Arachnid Matriarch',
+    bossSubtitle: 'Weaver of the Toxic Hollow',
+    bossMaxHp: 640,
+    clearBonusSp: 4,
+  },
+  {
+    id: 3,
+    name: 'Crimson Moon Citadel',
+    subtitle: 'Act III · Heart of the Demon Lord',
+    description: 'Confront the elite night horde beneath the Blood Moon and defeat Kurokaze.',
+    fogColor: 0x180812,
+    skyColor: 0x180812,
+    moonColor: 0xfca5a5,
+    moonLightColor: 0xfda4af,
+    lanternColor: 0xef4444,
+    waves: [
+      { enemies: ['stalker', 'kitsune', 'oni', 'spider'], subtitle: 'The Crimson Moon Citadel Awakens' },
+      { enemies: ['oni', 'oni', 'kitsune', 'spider', 'stalker'], subtitle: 'Twin Oni & Spectral Kitsune' },
+      { enemies: ['miniboss', 'spider', 'kitsune', 'stalker'], subtitle: 'Citadel Champions Step Forward' },
+      { enemies: ['oni', 'kitsune', 'spider', 'oni', 'kitsune', 'stalker'], subtitle: 'Relentless Eclipse Swarm' },
+      { enemies: ['miniboss', 'oni', 'kitsune', 'spider', 'oni'], subtitle: 'Final Guard Before Kurokaze' },
+    ],
+    bossType: 'boss',
+    bossName: 'Kurokaze, Crimson Moon',
+    bossSubtitle: 'Demon Lord of the Eclipse',
+    bossMaxHp: 920,
+    clearBonusSp: 6,
+  },
+];
+
+export function getLevelDef(levelId: number): LevelDef {
+  return LEVELS.find((l) => l.id === levelId) || LEVELS[0];
+}
